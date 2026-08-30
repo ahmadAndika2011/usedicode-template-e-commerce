@@ -1,0 +1,196 @@
+/* ==========================================================================
+   FORME — Header / Navbar styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 20px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 23px;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+  flex: none;
+}
+.main-nav {
+  display: flex;
+  gap: 34px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.main-nav a {
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+.main-nav a:hover,
+.main-nav a.active { color: var(--ink); }
+
+.header-icons { display: flex; align-items: center; gap: 14px; flex: none; }
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 8px;
+}
+.icon-btn svg { width: 19px; height: 19px; }
+.cart-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--sage);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 50%;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile nav toggle — hidden on desktop */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--ink);
+  padding: 8px;
+}
+.nav-toggle svg { width: 22px; height: 22px; }
+
+/* Mobile nav panel — closed by default via [hidden] */
+.mobile-nav {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.mobile-nav[hidden] { display: none; }
+.mobile-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+.mobile-nav a {
+  display: block;
+  padding: 12px 32px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.mobile-nav a:first-child { border-top: none; }
+.mobile-nav a:hover,
+.mobile-nav a.active { color: var(--ink); }
+
+/* --------------------------------------------------------------------------
+   Search panel
+   -------------------------------------------------------------------------- */
+.search-panel {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease;
+}
+.search-panel.open {
+  max-height: 90px;
+  opacity: 1;
+}
+.search-panel-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 32px;
+}
+.search-panel-icon {
+  width: 19px;
+  height: 19px;
+  color: var(--muted);
+  flex: none;
+}
+.search-panel-form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.search-panel-form input {
+  width: 100%;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--ink);
+  padding: 6px 0;
+}
+.search-panel-form input:focus { outline: none; }
+.search-panel-form input::placeholder { color: var(--muted); }
+.search-panel-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+  padding: 4px;
+  flex: none;
+}
+.search-panel-close:hover { color: var(--ink); }
+
+.search-clear-text {
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 0;
+  flex: none;
+}
+.search-clear-text:hover { color: var(--ink); }
+
+.search-panel-form input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — header
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .main-nav { display: none; }
+  .nav-toggle { display: inline-flex; }
+}
+@media (min-width: 961px) {
+  .mobile-nav { display: none; }
+}
+@media (max-width: 560px) {
+  .search-panel-inner { padding: 16px 20px; }
+  .search-panel-form input { font-size: 16px; }
+}

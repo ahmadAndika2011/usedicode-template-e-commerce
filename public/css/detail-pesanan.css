@@ -1,0 +1,274 @@
+/* ===== Detail Pesanan — mengikuti design system home.ejs ===== */
+
+.pesanan {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+  font-family: 'Inter', sans-serif;
+  color: #1a1a1a;
+}
+
+.pesanan .wrap {
+  width: 100%;
+}
+
+/* Eyebrow (mengikuti pola .hero-eyebrow di home.ejs) */
+.pesanan-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: #667058;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.pesanan-eyebrow .dots span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Title */
+.pesanan-title {
+  font-family: 'Fraunces', serif;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .pesanan-title {
+    font-size: 48px;
+  }
+}
+
+.pesanan-title-accent {
+  font-style: italic;
+  color: #667058;
+}
+
+/* Info grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  border-top: 1px solid #e5e2dc;
+  border-bottom: 1px solid #e5e2dc;
+  padding: 32px 0;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 640px) {
+  .info-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.info-label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a958c;
+  margin-bottom: 4px;
+}
+
+.info-value {
+  font-size: 16px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  background: #f2f1ec;
+  color: #4a473f;
+  text-transform: capitalize;
+}
+
+.status-selesai {
+  background: #667058;
+  color: #ffffff;
+}
+
+.status-diproses {
+  background: #fdf3d7;
+  color: #8a6a1f;
+}
+
+.status-dibatalkan {
+  background: #fbe4e0;
+  color: #a4402f;
+}
+
+/* Sections */
+.pesanan-section {
+  margin-bottom: 40px;
+}
+
+.section-label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a958c;
+  margin-bottom: 16px;
+}
+
+/* Product list */
+.product-list {
+  border-top: 1px solid #e5e2dc;
+  border-bottom: 1px solid #e5e2dc;
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e2dc;
+}
+
+.product-row:last-child {
+  border-bottom: none;
+}
+
+.product-thumb {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  background: #f2f1ec;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.product-qty {
+  font-size: 14px;
+  color: #9a958c;
+  margin-top: 4px;
+}
+
+.product-date {
+  font-size: 13px;
+  color: #b5b0a6;
+  margin-top: 4px;
+}
+
+.product-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 110px;
+}
+
+.cancel-form {
+  margin: 0;
+}
+
+.btn-cancel {
+  background: none;
+  border: 1px solid #a4402f;
+  color: #a4402f;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background: #a4402f;
+  color: #ffffff;
+}
+
+.product-price {
+  text-align: right;
+}
+
+.unit-price {
+  font-size: 14px;
+  color: #9a958c;
+}
+
+.line-total {
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Address */
+.address-text {
+  font-size: 15px;
+  color: #4a473f;
+  line-height: 1.6;
+}
+
+/* Total */
+.total-wrap {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #e5e2dc;
+  padding-top: 24px;
+}
+
+.total-box {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .total-box {
+    width: 288px;
+  }
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #9a958c;
+  padding: 6px 0;
+}
+
+.total-final {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #1a1a1a;
+  border-top: 1px solid #e5e2dc;
+  padding-top: 12px;
+  margin-top: 6px;
+}
+
+/* Back button */
+.back-wrap {
+  margin-top: 48px;
+}
+
+.btn-outline {
+  display: inline-block;
+  border: 1px solid #1a1a1a;
+  padding: 12px 24px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #1a1a1a;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: #667058;
+  border-color: #667058;
+  color: #ffffff;
+}

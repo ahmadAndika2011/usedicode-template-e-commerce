@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Keranjang — FORME' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/keranjang.css">
+</head>
+<body>
+
+  <%- include('partials/header') %>
+
+  <!-- ============================= PAGE HEAD ============================= -->
+  <section class="cart-hero">
+    <div class="wrap">
+      <p class="section-label">
+        <span class="dots">
+          <span style="background:#667058"></span>
+          <span style="background:#B98A64"></span>
+          <span style="background:#C7BFA9"></span>
+        </span>
+        &nbsp;Keranjang Belanja
+      </p>
+      <h1>Keranjang Kamu</h1>
+    </div>
+  </section>
+
+  <!-- ============================= CART BODY ============================= -->
+  <section class="section cart-section">
+    <div class="wrap">
+
+      <% if (!cart || !cart.products || cart.products.length === 0) { %>
+        <div class="cart-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <h3>Keranjang kamu masih kosong</h3>
+          <p>Yuk mulai jelajahi koleksi barang rumah kami.</p>
+          <a href="/produk" class="btn btn-primary">Belanja Sekarang</a>
+        </div>
+      <% } else { %>
+
+        <div class="cart-grid">
+
+          <!-- ITEMS -->
+<div class="cart-items" id="cartItems">
+  <% cart.products.forEach(function(item) { %>
+<div class="cart-item" data-item-id="<%= item._id %>" 
+     data-stock="<%= item.productId ? item.productId.jumlah_product : 0 %>"
+     data-price="<%= item.productId ? item.productId.price : 0 %>">
+
+  <div class="cart-item-info">
+    <% if (item.productId) { %>
+      <a href="/produk/detail/<%= item.productId._id %>" class="cart-item-name"><%= item.productId.product_name %></a>
+      <p class="cart-item-price">Rp <span class="item-unit-price"><%= item.productId.price.toLocaleString('id-ID') %></span></p>
+    <% } else { %>
+      <span class="cart-item-name">Produk tidak ditemukan</span>
+    <% } %>
+
+    <div class="qty-box">
+      <button type="button" class="qty-btn qty-minus" aria-label="Kurangi jumlah">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+      </button>
+      <span class="qty-value"><%= item.quantity %></span>
+      <button type="button" class="qty-btn qty-plus" aria-label="Tambah jumlah">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+
+    <p class="cart-item-subtotal">Subtotal: Rp <span class="item-subtotal"><%= (item.productId ? item.productId.price * item.quantity : 0).toLocaleString('id-ID') %></span></p>
+
+    <button type="button" class="remove-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/></svg>
+      Hapus
+    </button>
+  </div>
+</div>
+  <% }); %>
+</div>
+
+          <!-- SUMMARY -->
+          <aside class="cart-summary">
+            <h3>Ringkasan Pesanan</h3>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>Rp <span id="summarySubtotal">0</span></span>
+            </div>
+            <div class="summary-row">
+              <span>Pengiriman</span>
+              <span class="muted-text">Dihitung saat checkout</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span>Rp <span id="summaryTotal">0</span></span>
+            </div>
+
+            <a href="/checkout" class="btn btn-primary checkout-btn">Checkout</a>
+            <a href="/produk" class="btn btn-ghost continue-btn">Lanjut Belanja</a>
+          </aside>
+
+        </div>
+
+      <% } %>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/header.js"></script>
+  <script src="/js/home.js"></script>
+  <script src="/js/keranjang.js"></script>
+</body>
+</html>

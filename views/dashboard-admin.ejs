@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — FORME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/dashboard-admin.css">
+</head>
+<body>
+
+  <%- include('partials/header') %>
+
+  <!-- ============================= PAGE HEADING ============================= -->
+  <section class="section" style="padding-bottom: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-label">
+            <span class="dots">
+              <span style="background:#667058"></span>
+              <span style="background:#B98A64"></span>
+            </span>
+            &nbsp;Admin
+          </p>
+          <h2>Dashboard</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= STATS ============================= -->
+  <section class="section" style="padding-top: 24px; padding-bottom: 0;">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p class="stat-label">Total User Login</p>
+          <p class="stat-value"><%= pelanggan ? pelanggan.length : 0 %></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Total Barang</p>
+          <p class="stat-value"><%= produk ? produk.length : 0 %></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Stok Habis</p>
+          <p class="stat-value">
+            <%= produk ? produk.filter(function(p){ return p.jumlah_product <= 0 }).length : 0 %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= PRODUCT TABLE ============================= -->
+  <section class="section" style="padding-top: 24px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 style="font-size: 20px;">Data Barang</h2>
+        </div>
+        <button type="button" class="btn btn-primary" id="openAddProductBtn">
+          + Tambah Barang
+        </button>
+      </div>
+
+      <% if (produk && produk.length) { %>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nama Barang</th>
+                <th>Kode Barang</th>
+                <th>Jumlah Barang</th>
+                <th>Info</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% produk.forEach(function(p) { %>
+                <tr>
+                  <td><%= p.product_name %></td>
+                  <td class="code-cell"><%= p._id %></td>
+                  <td><%= p.jumlah_product %></td>
+                  <td>
+                    <% if (p.jumlah_product <= 0) { %>
+                      <span class="status-badge status-out">Habis</span>
+                    <% } else if (p.jumlah_product <= 5) { %>
+                      <span class="status-badge status-low">Stok Menipis</span>
+                    <% } else { %>
+                      <span class="status-badge status-ok">Tersedia</span>
+                    <% } %>
+                  </td>
+                  <td>
+                    <form action="/delete-product/<%= p._id %>?_method=DELETE" method="POST" class="delete-form" onsubmit="return confirm('Yakin ingin menghapus barang \'<%= p.product_name %>\'?');">
+                      <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p style="color:var(--muted); font-size:14px;">Belum ada data barang untuk ditampilkan.</p>
+      <% } %>
+    </div>
+  </section>
+
+<!-- ============================= ORDER TABLE ============================= -->
+<section class="section" style="padding-top: 24px;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 style="font-size: 20px;">Data Pesanan</h2>
+      </div>
+    </div>
+
+    <% if (orders && orders.length) { %>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Produk Dipesan</th>
+              <th>Jumlah Produk</th>
+              <th>Detail</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% orders.forEach(function(o) { %>
+              <tr>
+                <td>
+                  <% if (o.user) { %>
+                    <%= o.user.username || o.user.email %>
+                  <% } else { %>
+                    <span class="status-badge status-out">User terhapus</span>
+                  <% } %>
+                </td>
+                <td>
+                  <% o.products.forEach(function(item, i) { %>
+                    <% if (item.productId) { %>
+                      <a href="/produk/detail/<%= item.productId._id %>" class="order-product-link">
+                        <%= item.productId.product_name %>
+                      </a><% if (i < o.products.length - 1) { %>, <% } %>
+                    <% } else { %>
+                      <span class="status-badge status-out">Produk terhapus</span>
+                    <% } %>
+                  <% }); %>
+                </td>
+                <td><%= o.products.length %></td>
+                <td>
+                  <% if (o.user) { %>
+                    <a href="/detail-pesanan/<%= o.user._id %>" class="btn btn-secondary btn-sm detail">Lihat Detail</a>
+                  <% } %>
+                </td>
+                <td>
+                  <form action="/delete-order/<%= o._id %>?_method=DELETE" method="POST" class="delete-form" onsubmit="return confirm('Yakin ingin menghapus pesanan ini?');">
+                    <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <p style="color:var(--muted); font-size:14px;">Belum ada pesanan untuk ditampilkan.</p>
+    <% } %>
+  </div>
+</section>
+
+  <!-- ============================= MODAL: TAMBAH BARANG ============================= -->
+  <div class="modal-overlay" id="addProductOverlay" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="addProductTitle">
+      <button type="button" class="modal-close" id="closeAddProductBtn" aria-label="Tutup">&times;</button>
+      <h3 id="addProductTitle">Tambah Barang Baru</h3>
+
+      <form action="/tambah-barang" method="POST" enctype="multipart/form-data" class="modal-form">
+        <div class="form-group">
+          <label for="product_name">Nama Barang</label>
+          <input type="text" id="product_name" name="product_name" placeholder="Contoh: Lampu Meja Rotan" required>
+        </div>
+
+        <div class="form-group">
+          <label for="product_price">Harga Barang</label>
+          <input type="number" id="product_price" name="product_price" min="0" step="1"
+                placeholder="Contoh: 15000" required
+                oninput="if(this.value < 0) this.value = 0;">
+        </div>
+
+        <div class="form-group">
+          <label for="jumlah_product">Jumlah Barang</label>
+          <input type="number" id="jumlah_product" name="jumlah_product" min="0" step="1" placeholder="0" required oninput="if(this.value < 0) this.value = 0;">
+        </div>
+
+        <div class="form-group">
+          <label for="description">Deskripsi</label>
+          <textarea id="description" name="description" rows="3" placeholder="Deskripsi singkat barang"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Gambar Barang</label>
+          <div class="image-upload-list" id="imageUploadList">
+            <div class="image-upload-row">
+              <input type="file" name="images" accept="image/*" class="image-input">
+              <button type="button" class="image-add-btn" aria-label="Tambah gambar lain">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelAddProductBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Barang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/header.js"></script>
+  <script src="/js/home.js"></script>
+  <script src="/js/dashboard-admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Detail Pesanan — FORME' %></title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/detail-pesanan.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+  <%- include('partials/header') %>
+
+  <!-- ========================== DETAIL PESANAN ========================== -->
+  <section class="pesanan">
+    <div class="wrap">
+
+      <div class="pesanan-eyebrow">
+        <span class="dots">
+          <span style="background:#667058"></span>
+        </span>
+        <span>DETAIL PESANAN</span>
+      </div>
+
+      <h1 class="pesanan-title">
+        Pesanan
+        <span class="pesanan-title-accent">#<%= order._id %></span>
+      </h1>
+
+      <!-- INFO RINGKAS -->
+      <div class="info-grid">
+        <div class="info-item">
+          <p class="info-label">Pemesan</p>
+          <p class="info-value"><%= user.username %></p>
+        </div>
+        <div class="info-item">
+          <p class="info-label">No. HP</p>
+          <p class="info-value"><%= user.no_hp || '-' %></p>
+        </div>
+        <div class="info-item">
+          <p class="info-label">Alamat</p>
+          <p class="info-value"><%= user.address || '-' %></p>
+        </div>
+      </div>
+
+      <!-- LIST PRODUK -->
+      <div class="pesanan-section">
+        <p class="section-label">Produk</p>
+
+        <div class="product-list">
+          <%
+            let grandTotal = 0;
+          %>
+          <% order.products.forEach(function(p, i) { %>
+            <% const product = listProduct[i]; %>
+            <% const lineTotal = product ? product.price * p.quantity : 0; %>
+            <% grandTotal += lineTotal; %>
+
+            <div class="product-row">
+              <img
+                src="<%= product && product.images && product.images.length > 0 ? product.images[0].image_name : '/img/no-image.png' %>"
+                alt="<%= product ? product.product_name : 'Produk' %>"
+                class="product-thumb"
+              />
+
+              <div class="product-info">
+                <p class="product-name"><%= product ? product.product_name : 'Produk tidak ditemukan' %></p>
+                <p class="product-qty">Qty: <%= p.quantity %></p>
+                <p class="product-date">
+                  Dipesan: <%= new Date(p.tanggalPesan).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+                </p>
+              </div>
+
+              <div class="product-status">
+                <span class="status-badge status-<%= p.status %>"><%= p.status %></span>
+                <% if (p.status === 'diproses' && new Date(p.batasPembatalan) > new Date()) { %>
+                  <form action="/batal-order/<%= p._id %>" method="POST" class="cancel-form">
+                    <button type="submit" class="btn-cancel">Batalkan</button>
+                  </form>
+                <% } %>
+              </div>
+
+              <div class="product-price">
+                <p class="unit-price">Rp <%= product ? product.price.toLocaleString('id-ID') : '-' %></p>
+                <p class="line-total">Rp <%= lineTotal.toLocaleString('id-ID') %></p>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+
+      <!-- TOTAL -->
+      <div class="total-wrap">
+        <div class="total-box">
+          <div class="total-row total-final">
+            <span>Total</span>
+            <span>Rp <%= grandTotal.toLocaleString('id-ID') %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="back-wrap">
+        <a href="/dashboard-admin" class="btn-outline">← Kembali ke Dashboard Admin</a>
+      </div>
+
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/detail-pesanan.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

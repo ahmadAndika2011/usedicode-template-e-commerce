@@ -1,0 +1,312 @@
+/* ============================= SECTION HEAD ============================= */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ============================= STATS CARDS ============================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid #e7e2d9;
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.stat-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--muted, #8a8478);
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-value {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 500;
+  margin: 0;
+  color: #232019;
+}
+
+/* ============================= TABLE ============================= */
+.table-wrap {
+  background: #fff;
+  border: 1px solid #e7e2d9;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+.admin-table thead th {
+  text-align: left;
+  padding: 14px 20px;
+  background: #f7f4ee;
+  color: #6f6a5c;
+  font-weight: 600;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #e7e2d9;
+  white-space: nowrap;
+}
+
+.admin-table tbody td {
+  padding: 14px 20px;
+  border-bottom: 1px solid #f0ece3;
+  color: #232019;
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background: #faf8f3;
+}
+
+.code-cell {
+  font-family: monospace;
+  font-size: 12.5px;
+  color: #8a8478;
+}
+
+/* ============================= STATUS BADGE ============================= */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-ok {
+  background: #eaf1e6;
+  color: #4b6b3a;
+}
+
+.status-low {
+  background: #faf1de;
+  color: #8a5a1f;
+}
+
+.status-out {
+  background: #fbe9e6;
+  color: #a3402f;
+}
+
+/* ============================= MODAL: TAMBAH BARANG ============================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 27, 20, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-content {
+  position: relative;
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 20px;
+  color: #232019;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #8a8478;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #232019;
+}
+
+/* ============================= FORM ============================= */
+.modal-form .form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-form label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a463c;
+}
+
+.modal-form input[type="text"],
+.modal-form input[type="number"],
+.modal-form input[type="file"],
+.modal-form textarea {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid #e2ddd0;
+  border-radius: 8px;
+  color: #232019;
+  background: #fdfcf9;
+}
+
+.modal-form input:focus,
+.modal-form textarea:focus {
+  outline: none;
+  border-color: #B98A64;
+}
+
+.modal-form textarea {
+  resize: vertical;
+}
+
+/* ============================= DYNAMIC IMAGE UPLOAD ============================= */
+.image-upload-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.image-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.image-upload-row .image-input {
+  flex: 1;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 8px 10px;
+  border: 1px solid #e2ddd0;
+  border-radius: 8px;
+  color: #232019;
+  background: #fdfcf9;
+}
+
+.image-add-btn,
+.image-remove-btn {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e2ddd0;
+  background: #fff;
+  color: #6f6a5c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.image-add-btn svg,
+.image-remove-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.image-add-btn:hover {
+  border-color: #B98A64;
+  color: #B98A64;
+}
+
+.image-remove-btn:hover {
+  border-color: #a3402f;
+  color: #a3402f;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* "" */
+.detail,
+.detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  background: #2c2620;
+  border: 1px solid #2c2620;
+  border-radius: 6px;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(44, 38, 32, 0.25);
+  transition: all 0.25s ease;
+}
+
+.detail:hover,
+.detail:hover {
+  background: #ffffff;
+  color: #2c2620;
+  border-color: #2c2620;
+  box-shadow: 0 4px 10px rgba(44, 38, 32, 0.2);
+  transform: translateY(-2px);
+}
+
+.detail:active,
+.detail:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(44, 38, 32, 0.2);
+}
+
+/* ============================= RESPONSIVE ============================= */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    align-items: flex-start;
+  }
+}

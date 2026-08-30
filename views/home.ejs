@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'FORME — Barang Rumah & Gaya Hidup Minimalis' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home.css">
+  
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+  <%- include('partials/header') %>
+
+  <!-- ============================= HERO ============================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="dots">
+            <span style="background:#667058"></span>
+            <span style="background:#B98A64"></span>
+            <span style="background:#C7BFA9"></span>
+          </span>
+          Koleksi Musim Ini
+        </div>
+        <h1>Barang rumah yang <em>dibuat perlahan</em>, dipakai bertahun-tahun.</h1>
+        <p>Keramik, linen, dan pencahayaan dari bahan alami — dipilih agar tetap indah lama setelah tren berlalu.</p>
+        <div class="hero-actions">
+          <a href="/produk" class="btn btn-primary">Belanja Koleksi</a>
+          <a href="/tentang" class="btn btn-ghost">Kisah Bahan Kami</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1200&auto=format&fit=crop" alt="Meja kayu dengan set keramik dan tekstil linen">
+        <div class="tag">
+          <span class="dots"><span style="background:#667058"></span></span>
+          Set Keramik Terlaris
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== PRODUCT GRID ========================== -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-label">
+            <span class="dots">
+              <span style="background:#667058"></span>
+              <span style="background:#B98A64"></span>
+            </span>
+            &nbsp;Pilihan Kami
+          </p>
+          <h2>Paling Diminati</h2>
+        </div>
+        <a href="/produk" class="section-link">Lihat Semua</a>
+      </div>
+
+      <% if (products && products.length) { %>
+        <div class="product-grid">
+          <% products.forEach(function(p) { %>
+            <% var imgList = (p.images || []).map(function(img){ return img.image_name; }); %>
+            <div class="product-card">
+              <button
+                type="button"
+                class="product-media"
+                aria-label="Lihat gambar <%= p.product_name %> lebih jelas"
+                data-lightbox-id="<%= p._id %>"
+                data-lightbox-images='<%- JSON.stringify(imgList).replace(/'/g, "&#39;") %>'
+                data-lightbox-name="<%= p.product_name %>"
+                data-lightbox-desc="<%= p.description %>"
+                data-lightbox-stock="<%= p.jumlah_product %>"
+              >
+                <% if (p.jumlah_product <= 0) { %>
+                  <span class="badge sale">Habis</span>
+                <% } %>
+                <img src="<%= imgList[0] || '' %>" alt="<%= p.product_name %>" loading="lazy">
+              </button>
+              <button type="button" class="quick-add" aria-label="Tambah <%= p.product_name %> ke keranjang" data-product-id="<%= p._id %>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <div class="product-info">
+                <a href="/produk/detail/<%= p._id %>" class="name"><%= p.product_name %></a>
+                <p class="desc"><%= p.description %></p>
+                <div class="meta">
+                  <span class="stock"><%= p.jumlah_product %> stok tersedia</span>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <p style="color:var(--muted); font-size:14px;">Belum ada produk untuk ditampilkan.</p>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- ====================== IMAGE LIGHTBOX (product preview, slider) ====================== -->
+  <div class="lightbox-overlay" id="lightboxOverlay" hidden>
+    <div class="lightbox-content" role="dialog" aria-modal="true" aria-labelledby="lightboxName">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+
+      <div class="lightbox-media">
+        <div class="lightbox-slider" id="lightboxSlider">
+          <div class="lightbox-track" id="lightboxTrack"></div>
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Gambar sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Gambar berikutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <div class="lightbox-dots" id="lightboxDots"></div>
+      </div>
+
+      <div class="lightbox-info">
+        <h3 id="lightboxName"></h3>
+        <p id="lightboxDesc"></p>
+        <span class="stock" id="lightboxStock"></span>
+        <a href="#" id="lightboxDetail" class="btn btn-primary" style="margin-top:18px; align-self:flex-start;">Lihat Detail Produk</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================== EDITORIAL =========================== -->
+  <section class="editorial">
+    <div class="wrap">
+      <div class="editorial-media">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop" alt="Pengrajin membentuk keramik di studio" loading="lazy">
+      </div>
+      <div class="editorial-copy">
+        <p class="section-label">
+          <span class="dots">
+            <span style="background:#B98A64"></span>
+            <span style="background:#667058"></span>
+          </span>
+          &nbsp;Kisah Bahan
+        </p>
+        <h2>Setiap barang punya asal yang jelas.</h2>
+        <p>Kami bekerja langsung dengan pengrajin kecil yang menggunakan tanah liat, kayu, dan serat alami — bukan produksi massal yang cepat usang. Prosesnya lebih lama, hasilnya lebih tahan.</p>
+        <a href="/tentang" class="btn btn-ghost">Baca Selengkapnya</a>
+
+        <div class="material-list">
+          <div><strong>12</strong>Pengrajin Mitra</div>
+          <div><strong>100%</strong>Bahan Alami</div>
+          <div><strong>5 thn</strong>Garansi Kualitas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== NEWSLETTER =========================== -->
+  <% if(user === null) {%>
+    <section class="newsletter" id="newsletter">
+      <div class="wrap">
+        <h3>Dapatkan kabar koleksi baru</h3>
+        <p>Satu email singkat tiap bulan, tanpa spam.</p>
+        <form class="newsletter-form" action="/login" method="POST">
+          <label for="newsletterEmail" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Enter email</label>
+          <input type="email" id="newsletterEmail" name="email" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn-primary">login</button>
+        </form>
+        <p class="newsletter-note">Dengan mendaftar, kamu setuju menerima email dari FORME.</p>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- ===================== CONTACT POPUP (login only) ===================== -->
+  <% if (typeof user !== 'undefined' && user) { %>
+    <div class="contact-widget" id="contactWidget">
+      <div class="contact-card" id="contactCard" hidden>
+
+        <!-- ===== VIEW 1: PILIHAN ===== -->
+        <div class="contact-view" id="contactChoiceView">
+          <div class="contact-card-head">
+            <div class="contact-avatar"><%= user.username.charAt(0).toUpperCase() %></div>
+            <div>
+              <p class="contact-greet">Halo, <%= user.username %></p>
+              <p class="contact-sub">Mau ngobrol dengan siapa?</p>
+            </div>
+            <button class="contact-close" id="contactClose" type="button" aria-label="Tutup">&times;</button>
+          </div>
+          <p class="contact-msg">Pilih salah satu, kami siap bantu pertanyaan soal pesanan atau produk.</p>
+
+          <button type="button" class="btn btn-primary contact-btn" id="openAiChatBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+              <path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v1a3 3 0 0 1-2 2.8V17a3 3 0 0 1-3 3h-1v1a2 2 0 1 1-4 0v-1H9a3 3 0 0 1-3-3v-3.2A3 3 0 0 1 4 11v-1a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/>
+            </svg>
+            Chat dengan AI
+          </button>
+
+          <a href="https://wa.me/6285217389854" target="_blank" rel="noopener" class="btn btn-ghost contact-btn" style="margin-top:8px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M4 20l1.4-4.1A8 8 0 1 1 9 18.6L4 20z"/></svg>
+            Chat via WhatsApp
+          </a>
+        </div>
+
+        <!-- ===== VIEW 2: AI CHAT ===== -->
+        <div class="contact-view" id="aiChatView" hidden>
+          <div class="contact-card-head">
+            <button class="contact-back" id="aiChatBack" type="button" aria-label="Kembali">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="contact-avatar contact-avatar-ai">AI</div>
+            <div>
+              <p class="contact-greet">FORME Assistant</p>
+              <p class="contact-sub">Biasanya balas seketika</p>
+            </div>
+            <button class="contact-close" id="aiChatClose" type="button" aria-label="Tutup">&times;</button>
+          </div>
+
+          <div class="ai-chat-messages" id="aiChatMessages">
+            <div class="ai-msg ai-msg-bot">Halo! Ada yang bisa saya bantu soal produk atau pesanan kamu?</div>
+          </div>
+
+          <form class="ai-chat-input" id="aiChatForm">
+            <input type="text" id="aiChatInput" placeholder="Tulis pesan..." autocomplete="off" required>
+            <button type="submit" aria-label="Kirim">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <button class="contact-fab" id="contactFab" type="button" aria-label="Hubungi kami" aria-expanded="false" aria-controls="contactCard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.2 0-2.35-.27-3.36-.75L4 20l.9-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      </button>
+    </div>
+  <% } %>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/home.js"></script>
+  <script src="/js/header.js"></script>
+</body>
+</html>

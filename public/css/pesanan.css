@@ -1,0 +1,217 @@
+/* ==========================================================================
+   PESANAN — mengikuti palet & tipografi home.css / keranjang.css
+   ========================================================================== */
+
+.order-hero {
+  padding: 60px 0 30px;
+  border-bottom: 1px solid #e8e3d8;
+}
+
+.order-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 40px;
+  margin-top: 8px;
+  color: #1c1c1a;
+}
+
+.order-section {
+  padding-top: 50px;
+  padding-bottom: 110px;
+}
+
+/* ---------- LIST ---------- */
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 780px;
+}
+
+.order-card {
+  border: 1px solid #e8e3d8;
+  background: #fff;
+  padding: 26px 28px;
+}
+
+/* ---------- HEAD ---------- */
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #ece8de;
+  margin-bottom: 18px;
+}
+
+.order-id {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  color: #1c1c1a;
+}
+
+.order-date {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #9a9587;
+  margin-top: 4px;
+}
+
+.order-status {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.order-status.diproses {
+  background: #f4f1ea;
+  color: #8a8578;
+}
+
+.order-status.dikirim {
+  background: #eef1ea;
+  color: #667058;
+}
+
+.order-status.selesai {
+  background: #e8f0e9;
+  color: #3d6b45;
+}
+
+.order-status.dibatalkan {
+  background: #f6e9e6;
+  color: #b3543f;
+}
+
+/* ---------- BODY ---------- */
+.order-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-product-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+.order-product-name {
+  color: #1c1c1a;
+  text-decoration: none;
+}
+
+.order-product-name:hover {
+  color: #667058;
+}
+
+.order-product-qty {
+  color: #9a9587;
+  font-size: 13px;
+}
+
+/* ---------- FOOT ---------- */
+.order-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid #ece8de;
+}
+
+.order-total-items {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #8a8578;
+}
+
+.order-detail-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #667058;
+  text-decoration: underline;
+}
+
+.order-detail-link:hover {
+  color: #4d5741;
+}
+
+/* ---------- EMPTY STATE ---------- */
+.order-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 90px 20px;
+  color: #8a8578;
+}
+
+.order-empty svg {
+  color: #C7BFA9;
+  margin-bottom: 18px;
+}
+
+.order-empty h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: #1c1c1a;
+  margin-bottom: 8px;
+}
+
+.order-empty p {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  margin-bottom: 26px;
+}
+
+.order-product-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-product-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid #c0392b;
+  color: #c0392b;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+.order-status.dibatalkan {
+  color: #999;
+  text-decoration: line-through;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 560px) {
+  .order-card {
+    padding: 20px;
+  }
+  .order-card-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

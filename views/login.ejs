@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk — FORME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #FAF9F6;
+    --ink:       #201E1A;
+    --stone:     #EFEBE3;
+    --sage:      #667058;
+    --sage-dark: #4C5541;
+    --clay:      #B98A64;
+    --line:      #E2DED4;
+    --muted:     #8B8578;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .top-logo {
+    text-align: center;
+    padding: 40px 0 0;
+  }
+  .top-logo a {
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .auth-shell {
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px 60px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .auth-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 14px;
+  }
+  .dots { display: inline-flex; gap: 5px; }
+  .dots span { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+
+  .auth-card h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 30px;
+    margin: 0 0 8px;
+  }
+  .auth-sub {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 0 0 32px;
+  }
+  .auth-sub .email-chip {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .field { margin-bottom: 20px; }
+  label {
+    display: block;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .password-field { position: relative; }
+  input[type="password"],
+  input[type="text"].password-visible {
+    width: 100%;
+    padding: 13px 44px 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--bg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--ink);
+  }
+  input:focus { outline: none; border-color: var(--sage); }
+
+  .toggle-visibility {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    cursor: pointer;
+  }
+  .toggle-visibility:hover { color: var(--ink); }
+
+  .field-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  .field-foot a {
+    font-size: 12.5px;
+    color: var(--sage-dark);
+    border-bottom: 1px solid var(--sage-dark);
+    padding-bottom: 1px;
+  }
+
+  .error-msg {
+    background: #FBEDE9;
+    border: 1px solid #E7C7BB;
+    color: #A8503B;
+    font-size: 13px;
+    padding: 12px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 14px 20px;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn-submit:hover { background: var(--sage-dark); }
+
+  .auth-foot {
+    text-align: center;
+    margin-top: 26px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .auth-foot a {
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 1px;
+  }
+
+  .change-email {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1px;
+  }
+  .change-email:hover { color: var(--ink); border-color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="top-logo">
+  <a href="/">FORME</a>
+</div>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-eyebrow">
+      <span class="dots">
+        <span style="background:#667058"></span>
+        <span style="background:#B98A64"></span>
+      </span>
+      Masuk Akun
+    </div>
+    <h1>Selamat datang kembali</h1>
+    <p class="auth-sub">
+      Masuk sebagai <span class="email-chip"><%= email %></span><br>
+      <a href="/login" class="change-email">Bukan kamu? Ganti email</a>
+    </p>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-msg"><%= error %></div>
+    <% } %>
+
+    <form action="/login/<%= email %>" method="POST" autocomplete="off">
+      <!-- email is already known from the previous step, sent along hidden -->
+      <input type="hidden" name="email_user" value="<%= email %>">
+
+      <div class="field">
+        <label for="password">Kata Sandi</label>
+        <div class="password-field">
+          <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required autofocus>
+          <button type="button" class="toggle-visibility" id="togglePassword">Lihat</button>
+        </div>
+        <div class="field-foot">
+          <a href="/lupa-password">Lupa kata sandi?</a>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Masuk</button>
+    </form>
+
+    <p class="auth-foot">
+      Belum punya akun? <a href="/signup">Daftar di sini</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var toggle = document.getElementById('togglePassword');
+    var input = document.getElementById('password');
+
+    toggle.addEventListener('click', function () {
+      var isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      toggle.textContent = isHidden ? 'Sembunyikan' : 'Lihat';
+      input.classList.toggle('password-visible', isHidden);
+    });
+  })();
+</script>
+
+</body>
+</html>

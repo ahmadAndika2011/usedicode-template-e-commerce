@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Sign Up</title>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        margin: 0;
+      }
+
+      .container {
+        width: 400px;
+        margin: 80px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .description {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+      }
+
+      .google-container {
+        display: flex;
+        justify-content: center;
+      }
+
+      .form-container {
+        display: none;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      input[readonly] {
+        background: #eee;
+        cursor: not-allowed;
+      }
+
+      textarea {
+        height: 100px;
+        resize: vertical;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        background: #222;
+        color: white;
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      button:hover {
+        background: #444;
+      }
+
+      .login {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .message {
+        margin-top: 15px;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Create Account</h1>
+
+      <!-- ================================= -->
+      <!-- GOOGLE SIGNUP -->
+      <!-- ================================= -->
+
+      <div id="google-section">
+        <p class="description">Daftar menggunakan akun Google kamu</p>
+
+        <div
+          id="g_id_onload"
+          data-client_id="<%= cid %>"
+          data-callback="handleGoogleSignup"
+          data-auto_prompt="false"
+        ></div>
+
+        <div class="google-container">
+          <div
+            class="g_id_signin"
+            data-type="standard"
+            data-size="large"
+            data-theme="outline"
+            data-text="signup_with"
+            data-shape="rectangular"
+            data-logo_alignment="left"
+          ></div>
+        </div>
+      </div>
+
+      <div id="form-section" class="form-container">
+        <p class="description">Lengkapi data akun kamu</p>
+
+        <form action="/signup/complete" method="POST">
+          <div class="form-group">
+            <label for="email"> Email </label>
+            <input type="email" id="email" name="email" readonly required />
+          </div>
+
+          <div class="form-group">
+            <label for="username"> Username </label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Masukkan username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password"> Password </label>
+            <input
+              type="text"
+              id="password"
+              name="password"
+              placeholder="Masukkan password"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="no_hp"> Nomor HP </label>
+            <input
+              type="tel"
+              id="no_hp"
+              name="no_hp"
+              placeholder="Masukkan nomor HP"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="address"> Address </label>
+            <textarea
+              id="address"
+              name="address"
+              placeholder="Masukkan alamat"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit">Create Account</button>
+        </form>
+      </div>
+
+      <div class="login">
+        <p>
+          Sudah punya akun?
+          <a href="/#newsletter"> Login </a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      async function handleGoogleSignup(response) {
+        try {
+          const result = await fetch("/signup/google", {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json",
+            },
+
+            body: JSON.stringify({
+              credential: response.credential,
+            }),
+          });
+
+          const data = await result.json();
+
+          if (!data.success) {
+            alert(data.message || "Google signup gagal");
+
+            return;
+          }
+
+          document.getElementById("email").value = data.email;
+          document.getElementById("google-section").style.display = "none";
+          document.getElementById("form-section").style.display = "block";
+        } catch (error) {
+          console.error(error);
+          alert("Terjadi kesalahan saat signup.");
+        }
+      }
+    </script>
+  </body>
+</html>
